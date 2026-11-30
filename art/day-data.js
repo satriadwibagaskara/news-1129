@@ -47,8 +47,8 @@ window.DAY = {
       head: 'Spain\'s right wins a majority; Sánchez concedes',
       body: '<b>PP 132 + UPN 2 + Vox 52 = 186</b> of 350 seats; PSOE 116. Turnout about 79.5%, the highest since 1982. Sánchez phoned Feijóo and conceded late on Sunday.',
       src: 'Interior Ministry count · Euronews · France24 · AP',
-      art: `<svg viewBox="0 0 300 74">
-        <rect width="300" height="74" fill="#fdf3d8"/>
+      art: `<svg viewBox="0 0 300 66">
+        <rect width="300" height="66" fill="#fdf3d8"/>
         <rect x="8" y="6" width="30" height="20" fill="#aa151b"/><rect x="8" y="11" width="30" height="10" fill="#f1bf00"/>
         <text x="46" y="21" font-size="13" ${F} fill="#16181d">CONGRESS OF DEPUTIES · 350 SEATS</text>
         <rect x="10" y="32" width="107" height="24" fill="#1f5fad"/><rect x="117" y="32" width="41.6" height="24" fill="#5ac035"/>
@@ -57,8 +57,8 @@ window.DAY = {
         <text x="131" y="49" text-anchor="middle" font-size="10" ${F} fill="#16181d">Vox 52</text>
         <text x="178" y="49" text-anchor="middle" font-size="10" ${F} fill="#16181d">others</text>
         <text x="243" y="49" text-anchor="middle" font-size="12" ${F} fill="#fff">PSOE 116</text>
-        <line x1="150.8" y1="28" x2="150.8" y2="62" stroke="#16181d" stroke-width="2.5"/>
-        <text x="150.8" y="71" text-anchor="middle" font-size="10" ${F} fill="#16181d">majority 176 · right bloc 186</text>
+        <line x1="150.8" y1="28" x2="150.8" y2="55" stroke="#16181d" stroke-width="2.5"/>
+        <text x="150.8" y="63" text-anchor="middle" font-size="9" ${F} fill="#16181d">majority 176 · right bloc 186</text>
       </svg>`,
     },
     {
