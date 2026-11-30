@@ -15,6 +15,32 @@ window.DAY = {
     { v: '4th', t: 'Davis Cup in a row for Italy (2–1 Spain)', c: '#1b6e3a' },
   ],
 
+  times: [
+    { h: 3.9, at: '03:53', t: 'Long March 6C launch' },
+    { h: 11, at: '11:00', t: "Pope's Angelus; Swiss polls shut" },
+    { h: 13.3, at: '13:20', t: 'Myanmar bus crash' },
+    { h: 15.8, at: '15:47', t: 'Cygnus XL lifts off' },
+    { h: 19, at: '19:00', t: "Spain's polls shut" },
+    { h: 21.35, at: '21:21', t: 'Shenzhou-23 lands' },
+    { h: 22.1, at: '~22:00', t: 'Sánchez concedes' },
+  ],
+  pins: [[1, -3.7, 40.4], [2, 56.3, 26.6], [3, 30.5, 50.4], [4, 7.4, 46.9], [5, 34.6, 31.5], [6, 69.3, 29.9], [7, 96.1, 21.9],
+    [8, 28.5, 11.5], [9, 11.3, 44.5], [10, 51.5, 25.4], [11, 100.5, 41.6], [12, -80.6, 28.4], [13, -72.8, 43.6]],
+  pinNames: '1 Madrid 2 Hormuz 3 Kyiv 4 Bern 5 Gaza 6 Kohlu 7 Mandalay 8 Kordofan 9 Bologna 10 Lusail 11 Inner Mongolia 12 Florida 13 Vermont · times UTC · drawings, not photos',
+  // Coarse coastlines drawn by hand as [longitude, latitude] points.
+  land: [
+    [[-165, 68], [-140, 70], [-110, 72], [-85, 70], [-75, 62], [-62, 58], [-55, 52], [-66, 45], [-70, 42], [-76, 35], [-81, 31], [-80, 25], [-84, 30], [-90, 29], [-97, 26], [-97, 21], [-92, 18], [-87, 21], [-88, 15], [-83, 9], [-78, 8], [-86, 12], [-92, 15], [-105, 20], [-110, 24], [-115, 30], [-118, 34], [-124, 40], [-125, 48], [-135, 58], [-150, 60], [-160, 58], [-165, 62]],
+    [[-55, 60], [-45, 60], [-20, 70], [-22, 75], [-60, 75], [-70, 75], [-55, 68]],
+    [[-78, 8], [-60, 10], [-50, 0], [-35, -5], [-38, -15], [-48, -28], [-58, -38], [-65, -42], [-68, -50], [-74, -50], [-72, -30], [-70, -18], [-76, -14], [-81, -5], [-80, 0]],
+    [[-10, 36], [-9, 43], [-2, 44], [-5, 48], [0, 50], [5, 53], [8, 57], [5, 62], [15, 69], [28, 71], [40, 67], [60, 70], [80, 73], [100, 75], [120, 73], [140, 72], [160, 70], [180, 68], [180, 62], [163, 58], [156, 51], [142, 47], [135, 43], [128, 38], [126, 35], [122, 38], [118, 38], [122, 30], [120, 24], [110, 20], [108, 15], [109, 11], [105, 9], [100, 13], [100, 8], [103, 1], [98, 8], [98, 16], [94, 17], [90, 22], [86, 20], [80, 15], [78, 8], [73, 17], [72, 21], [66, 25], [57, 26], [56, 24], [59, 22], [52, 16], [45, 13], [43, 15], [39, 22], [35, 28], [33, 31], [35, 35], [30, 36], [27, 37], [26, 41], [23, 40], [22, 37], [20, 40], [18, 42], [14, 45], [13, 42], [16, 39], [12, 38], [10, 44], [3, 43], [0, 39], [-5, 36]],
+    [[-17, 15], [-17, 21], [-13, 28], [-6, 36], [10, 37], [20, 32], [32, 31], [34, 28], [38, 18], [43, 12], [51, 12], [44, 0], [40, -10], [40, -16], [35, -25], [27, -34], [20, -35], [18, -30], [12, -17], [13, -6], [9, 4], [0, 6], [-8, 4], [-13, 8]],
+    [[-6, 50], [2, 51], [0, 54], [-3, 59], [-6, 57], [-5, 54]],
+    [[114, -22], [122, -18], [130, -12], [137, -12], [142, -11], [146, -19], [153, -25], [150, -37], [140, -38], [131, -31], [115, -34]],
+    [[130, 31], [135, 34], [140, 36], [142, 40], [141, 45], [144, 43], [140, 41], [138, 37], [132, 33]],
+    [[95, 5], [106, -6], [104, -4], [98, 2]], [[109, 2], [117, 7], [119, 1], [116, -4], [110, -3]], [[106, -6], [114, -8], [106, -7.5]],
+    [[172, -34], [178, -38], [174, -41], [166, -46], [172, -41]], [[44, -25], [47, -25], [50, -15], [49, -12], [44, -17]],
+  ],
+
   lead: [
     {
       n: 1, where: 'Madrid · Spain · snap election', tag: 'official',
@@ -60,7 +86,7 @@ window.DAY = {
     {
       n: 4, where: 'Switzerland · referendum', tag: 'official', badge: '54.3% YES',
       head: 'Swiss vote to ease arms exports',
-      body: 'Sales to 36 Western partners, not Ukraine. Fireworks curbs pass; pension VAT rise fails.',
+      body: 'Sales to 36 Western partners, not Ukraine. Fireworks curbs pass.',
       src: 'Federal Statistics Office · swissinfo',
       art: `<svg viewBox="0 0 200 64">${sky('#f4ece0')}<rect x="10" y="8" width="48" height="48" rx="4" fill="#da291c"/>
         <rect x="29" y="16" width="10" height="32" fill="#fff"/><rect x="18" y="27" width="32" height="10" fill="#fff"/>
@@ -70,7 +96,7 @@ window.DAY = {
     {
       n: 5, where: 'Jerusalem · Gaza', tag: 'official', badge: 'PILOT APPROVED',
       head: 'Israel backs first Gaza stabilisation force',
-      body: 'Cabinet approves a pilot deployment to disarm Hamas. Eisenkot rejects a Netanyahu unity offer.',
+      body: 'Cabinet approves a pilot deployment of the force meant to disarm Hamas.',
       src: 'PM\'s office · Times of Israel · CNBC',
       art: `<svg viewBox="0 0 200 64">${sky('#f1e3c4')}<rect y="48" width="200" height="16" fill="#d9b779"/>
         <rect x="30" y="34" width="54" height="16" rx="3" fill="#fff" stroke="#16181d" stroke-width="2"/><circle cx="42" cy="52" r="5" fill="#16181d"/><circle cx="72" cy="52" r="5" fill="#16181d"/>
@@ -78,7 +104,7 @@ window.DAY = {
         <path d="M38 34 q10 -12 20 0z" fill="#4a90d9"/><path d="M112 34 q10 -12 20 0z" fill="#4a90d9"/></svg>`,
     },
     {
-      n: 6, where: 'Kohlu · Balochistan, Pakistan', tag: 'confirmed', badge: '11 KILLED',
+      n: 6, where: 'Kohlu · Pakistan', tag: 'confirmed', badge: '11 KILLED',
       head: 'Gunmen kill 11 coal miners',
       body: 'Seven were Afghans. No group claimed it; officials blame the BLA.',
       src: 'Police · Dawn · AFP',
@@ -106,7 +132,7 @@ window.DAY = {
     {
       n: 9, where: 'Bologna · Italy · tennis', tag: 'confirmed', badge: 'ITALY 2–1',
       head: 'Italy win a 4th straight Davis Cup',
-      body: 'Musetti and Vavassori beat Alcaraz and Granollers in the deciding doubles.',
+      body: 'Musetti and Vavassori beat Alcaraz and Granollers in the decider.',
       src: 'ITF · BBC Sport',
       art: `<svg viewBox="0 0 200 64">${sky('#2e7d32')}<rect x="20" y="10" width="160" height="44" fill="none" stroke="#fff" stroke-width="2"/>
         <line x1="100" y1="10" x2="100" y2="54" stroke="#fff" stroke-width="3"/><circle cx="140" cy="26" r="6" fill="#d4e157"/>
@@ -176,6 +202,10 @@ window.DAY = {
     { p: 'Brazil', t: 'storm puts Juiz de Fora on top alert', s: 'Agência Brasil' },
     { p: 'Haiti', t: 'Bukele tells gangs to free 4 Salvadorans', s: 'France24' },
     { p: 'USA', t: '6,200+ flight delays on travel Sunday', s: 'FlightAware' },
+    { p: 'Pakistan', t: 'Karachi collapse toll rises to 16', s: 'Arab News' },
+    { p: 'Japan', t: 'poll puts Takaichi approval at 60%', s: 'Nikkei' },
+    { p: 'New York', t: 'Mamdani plans to close Rikers Island', s: 'NYT' },
+    { p: 'Golf', t: 'von Dellingshausen wins Australian PGA', s: 'DP World Tour' },
     { p: 'Football', t: 'Arsenal 2–2 Manchester City', s: 'Premier League' },
     { p: 'Rugby', t: 'France beat South Africa 40–34 in final', s: 'ESPN' },
     { p: 'MotoGP', t: 'Raúl Fernández wins Valencia', s: 'MotoGP' },

@@ -11,36 +11,47 @@
          display: flex; justify-content: space-between; align-items: center; padding: 0 12px; }
   .top span:last-child { color: #ffc24b; }
   .mast { text-align: center; padding: 4px 0 2px; border-bottom: 3px double #10233f; }
-  .mast h1 { font-family: Georgia, "Times New Roman", serif; font-size: 48px; font-weight: 700; line-height: 1.02; }
+  .mast h1 { font-family: Georgia, "Times New Roman", serif; font-size: 44px; font-weight: 700; line-height: 1.02; }
   .mast .deck { font-size: 15px; font-style: italic; color: #a4161a; font-weight: 600; }
   .nums { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 5px 8px; border-bottom: 1px solid #c9bea5; }
-  .num { display: flex; align-items: center; gap: 5px; border-left: 4px solid var(--c); padding-left: 5px; height: 38px; }
-  .num b { font-size: 25px; font-weight: 900; color: var(--c); line-height: 1; }
+  .num { display: flex; align-items: center; gap: 5px; border-left: 4px solid var(--c); padding-left: 5px; height: 32px; }
+  .num b { font-size: 23px; font-weight: 900; color: var(--c); line-height: 1; }
   .num span { font-size: 11px; line-height: 1.15; color: #333; }
   .row { display: grid; gap: 6px; padding: 6px 8px 0; }
   .card { background: #fff; border: 1px solid #d3c8b0; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
-  .card svg { display: block; width: 100%; height: 50px; }
+  .card svg { display: block; width: 100%; height: 40px; }
   .card.lead svg { height: auto; }
-  .row.l .card:not(.lead) svg { height: 74px; }
+  .row.l .card:not(.lead) svg { height: 60px; }
   .badge { position: absolute; right: 4px; top: 4px; background: #16181d; color: #fff; font-size: 11px; font-weight: 800; padding: 1px 5px; border-radius: 3px; }
   .pin { position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: #16181d; color: #fff;
          font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
   .tx { padding: 3px 7px 4px; }
   .where { font-size: 10.5px; font-weight: 800; letter-spacing: .6px; color: #a4161a; text-transform: uppercase; }
-  .card h2 { font-size: 16px; line-height: 1.1; font-weight: 800; margin: 1px 0 2px; }
-  .card.lead h2 { font-family: Georgia, serif; font-size: 25px; }
-  .card p { font-size: 11.5px; line-height: 1.25; color: #333; }
+  .card h2 { font-size: 15px; line-height: 1.1; font-weight: 800; margin: 1px 0 2px; }
+  .card.lead h2 { font-family: Georgia, serif; font-size: 23px; }
+  .card p { font-size: 11px; line-height: 1.25; color: #333; }
   .src { font-size: 10px; color: #6b6355; margin-top: 2px; }
   .tag { display: inline-block; font-size: 9px; font-weight: 800; color: #fff; padding: 0 4px; border-radius: 2px; margin-right: 4px; vertical-align: 1px; }
   .t-off { background: #1b6e3a; } .t-con { background: #1f4e99; } .t-rep { background: #b5730b; } .t-cl { background: #a4161a; }
-  .also { margin: 6px 8px 0; border-top: 2px solid #10233f; padding-top: 3px; }
+  .bottom { display: grid; grid-template-columns: 1fr 290px; gap: 8px; margin: 6px 8px 0; border-top: 2px solid #10233f; padding-top: 3px; }
+  .also { min-width: 0; }
+  .map h3 { font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #a4161a; }
+  .map svg { display: block; width: 290px; background: #dbe9f2; border: 1px solid #b9cad6; }
+  .map .legend { font-size: 9.5px; line-height: 1.25; color: #333; margin-top: 2px; }
+  .tl { position: relative; height: 32px; margin: 5px 30px 0; border-bottom: 1px solid #c9bea5; }
+  .tl .axis { position: absolute; left: 0; right: 0; top: 19px; height: 2px; background: #10233f; }
+  .tl .ev { position: absolute; top: 0; transform: translateX(-50%); font-size: 10px; font-weight: 700; white-space: nowrap; color: #16181d; }
+  .tl .ev.dn { top: 21px; }
+  .tl .ev b { color: #a4161a; }
+  .tl .dot { position: absolute; top: 16px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #a4161a; }
+  .tl .lbl { position: absolute; left: -14px; top: 22px; font-size: 9px; color: #6b6355; font-weight: 700; }
   .also h3 { font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #a4161a; }
-  .also ol { columns: 3; column-gap: 14px; list-style: none; font-size: 11.2px; line-height: 1.32; }
+  .also ol { columns: 2; column-gap: 14px; list-style: none; font-size: 11.4px; line-height: 1.3; }
   .also li { break-inside: avoid; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .also li i { font-style: normal; color: #7a7160; font-size: 9.5px; }
   .also li b { font-weight: 800; }
   .also li .n { display: inline-block; width: 17px; color: #7a7160; font-size: 9.5px; font-weight: 700; }
-  .check { margin: 5px 8px 0; border: 2px solid #a4161a; padding: 2px 7px; font-size: 11px; line-height: 1.3; background: #fff5f0; }
+  .check { margin: 4px 8px 0; border: 2px solid #a4161a; padding: 1px 7px; font-size: 10.5px; line-height: 1.3; background: #fff5f0; }
   .check b { color: #a4161a; }
   .key { display: flex; justify-content: space-between; margin: 3px 8px 0; font-size: 10px; color: #555; }
 </style>
@@ -70,18 +81,33 @@ function card(s, cls = '') {
   </div>`;
 }
 
+// A small equirectangular world map (latitudes 75N to 50S) with a numbered pin for each card's place.
+function map() {
+  const W = 290, H = 144, top = 75, bottom = -50;
+  const xy = ([lon, lat]) => [((lon + 180) / 360) * W, ((top - lat) / (top - bottom)) * H];
+  const land = D.land.map((poly) => `<path d="M${poly.map((p) => xy(p).map((v) => v.toFixed(1)).join(' ')).join('L')}Z" fill="#cdbf9f" stroke="#a89a78" stroke-width=".6"/>`).join('');
+  const pins = D.pins.map(([n, lon, lat]) => {
+    const [x, y] = xy([lon, lat]);
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#a4161a" stroke="#fff" stroke-width="1"/><text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">${n}</text>`;
+  }).join('');
+  return `<div class="map"><h3>WHERE IT HAPPENED</h3><svg viewBox="0 0 ${W} ${H}" height="${H}">${land}${pins}</svg>
+    <div class="legend">${D.pinNames}</div><div class="legend">${tag('official')}authority ${tag('confirmed')}2+ outlets ${tag('reported')}one outlet ${tag('claim')}one side</div></div>`;
+}
+
 const total = D.lead.length + D.rows.flat().length + D.also.length;
 let html = `
   <div class="top"><span>THE WORLD IN ONE DAY</span><span>${total} STORIES · ${D.regions} REGIONS · ALL HAPPENED OR FIRST REPORTED SUN 29 NOV 2026</span></div>
   <div class="mast"><h1>Sunday 29 November 2026</h1><div class="deck">${esc(D.deck)}</div></div>
-  <div class="nums">${D.nums.map((x) => `<div class="num" style="--c:${x.c}"><b>${esc(x.v)}</b><span>${esc(x.t)}</span></div>`).join('')}</div>
+  <div class="tl"><div class="axis"></div><span class="lbl">UTC</span>${D.times.map((e, i) => {
+    const x = (e.h / 24) * 100;
+    return `<div class="dot" style="left:${x}%"></div><div class="ev${i % 2 ? ' dn' : ''}" style="left:${x}%"><b>${esc(e.at)}</b> ${esc(e.t)}</div>`;
+  }).join('')}</div>
   <div class="row l" style="grid-template-columns: 1.55fr 1fr 1fr">${D.lead.map((s, i) => card(s, i === 0 ? 'lead' : '')).join('')}</div>`;
 for (const r of D.rows) html += `<div class="row" style="grid-template-columns: repeat(${r.length}, 1fr)">${r.map((s) => card(s)).join('')}</div>`;
 const first = D.lead.length + D.rows.flat().length + 1;
-html += `<div class="also"><h3>ALSO ON SUNDAY 29 NOVEMBER — ${D.also.length} MORE STORIES, EACH WITH ITS SOURCE</h3><ol>${
-  D.also.map((a, i) => `<li><span class="n">${first + i}</span><b>${esc(a.p)}:</b> ${esc(a.t)} <i>(${esc(a.s)})</i></li>`).join('')}</ol></div>
-  <div class="check"><b>DATE CHECK</b> ${D.check}</div>
-  <div class="key"><span>${tag('official')}authority's own word ${tag('confirmed')}2+ outlets ${tag('reported')}one outlet ${tag('claim')}one side, unverified</span><span>Times UTC · drawings, not photographs</span></div>`;
+html += `<div class="bottom"><div class="also"><h3>ALSO ON SUNDAY 29 NOVEMBER — ${D.also.length} MORE STORIES, EACH WITH ITS SOURCE</h3><ol>${
+  D.also.map((a, i) => `<li><span class="n">${first + i}</span><b>${esc(a.p)}:</b> ${esc(a.t)} <i>(${esc(a.s)})</i></li>`).join('')}</ol></div>${map()}</div>
+  <div class="check"><b>DATE CHECK</b> ${D.check}</div>`;
 document.getElementById('page').innerHTML = html;
 for (const svg of document.querySelectorAll('.card svg')) svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
 </script>

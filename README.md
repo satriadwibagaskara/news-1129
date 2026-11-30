@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261129/satriadwibagaskara/news-1129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 [![reward](https://make.fun/badge/news-image-20261129/satriadwibagaskara/news-1129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
-One page of the world's news on Sunday 29 November 2026: 43 dated stories from 11 regions, each with its source and how firmly it is confirmed, led by Spain's election, Iran's Hormuz tanker claim and Zelensky's ceasefire offer. The page is drawn in `art/day.html` from the stories in `art/day-data.js` and rendered to `entry.png` by `art/render.mjs`; `main.ts` copies the PNG to the output folder.
+One page of the world's news on Sunday 29 November 2026: 47 dated stories from 11 regions, a UTC timeline and a map, each with its source and how firmly it is confirmed, led by Spain's election, Iran's Hormuz tanker claim and Zelensky's ceasefire offer. The page is drawn in `art/day.html` from the stories in `art/day-data.js` and rendered to `entry.png` by `art/render.mjs`; `main.ts` copies the PNG to the output folder.
 
 ## Run it
 
