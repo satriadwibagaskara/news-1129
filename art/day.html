@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunday 29 November 2026 — the world in one day</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body { background: #faf6ec; color: #16181d; font-family: "Segoe UI", Arial, sans-serif; }
+  .top { height: 22px; background: #10233f; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+         display: flex; justify-content: space-between; align-items: center; padding: 0 12px; }
+  .top span:last-child { color: #ffc24b; }
+  .mast { text-align: center; padding: 4px 0 2px; border-bottom: 3px double #10233f; }
+  .mast h1 { font-family: Georgia, "Times New Roman", serif; font-size: 48px; font-weight: 700; line-height: 1.02; }
+  .mast .deck { font-size: 15px; font-style: italic; color: #a4161a; font-weight: 600; }
+  .nums { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 5px 8px; border-bottom: 1px solid #c9bea5; }
+  .num { display: flex; align-items: center; gap: 5px; border-left: 4px solid var(--c); padding-left: 5px; height: 38px; }
+  .num b { font-size: 25px; font-weight: 900; color: var(--c); line-height: 1; }
+  .num span { font-size: 11px; line-height: 1.15; color: #333; }
+  .row { display: grid; gap: 6px; padding: 6px 8px 0; }
+  .card { background: #fff; border: 1px solid #d3c8b0; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .card svg { display: block; width: 100%; height: 50px; }
+  .card.lead svg { height: auto; }
+  .row.l .card:not(.lead) svg { height: 74px; }
+  .badge { position: absolute; right: 4px; top: 4px; background: #16181d; color: #fff; font-size: 11px; font-weight: 800; padding: 1px 5px; border-radius: 3px; }
+  .pin { position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: #16181d; color: #fff;
+         font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .tx { padding: 3px 7px 4px; }
+  .where { font-size: 10.5px; font-weight: 800; letter-spacing: .6px; color: #a4161a; text-transform: uppercase; }
+  .card h2 { font-size: 16px; line-height: 1.1; font-weight: 800; margin: 1px 0 2px; }
+  .card.lead h2 { font-family: Georgia, serif; font-size: 25px; }
+  .card p { font-size: 11.5px; line-height: 1.25; color: #333; }
+  .src { font-size: 10px; color: #6b6355; margin-top: 2px; }
+  .tag { display: inline-block; font-size: 9px; font-weight: 800; color: #fff; padding: 0 4px; border-radius: 2px; margin-right: 4px; vertical-align: 1px; }
+  .t-off { background: #1b6e3a; } .t-con { background: #1f4e99; } .t-rep { background: #b5730b; } .t-cl { background: #a4161a; }
+  .also { margin: 6px 8px 0; border-top: 2px solid #10233f; padding-top: 3px; }
+  .also h3 { font-size: 12px; font-weight: 900; letter-spacing: 1px; color: #a4161a; }
+  .also ol { columns: 3; column-gap: 14px; list-style: none; font-size: 11.2px; line-height: 1.32; }
+  .also li { break-inside: avoid; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .also li i { font-style: normal; color: #7a7160; font-size: 9.5px; }
+  .also li b { font-weight: 800; }
+  .also li .n { display: inline-block; width: 17px; color: #7a7160; font-size: 9.5px; font-weight: 700; }
+  .check { margin: 5px 8px 0; border: 2px solid #a4161a; padding: 2px 7px; font-size: 11px; line-height: 1.3; background: #fff5f0; }
+  .check b { color: #a4161a; }
+  .key { display: flex; justify-content: space-between; margin: 3px 8px 0; font-size: 10px; color: #555; }
+</style>
+</head>
+<body>
+<div id="page"></div>
+<script src="day-data.js"></script>
+<script>
+// Builds the page from window.DAY (day-data.js): a masthead, a strip of the day's numbers, a lead
+// story, rows of illustrated cards, a three-column list of further stories and a date check.
+const D = window.DAY;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const TAG = { official: ['OFFICIAL', 't-off'], confirmed: ['CONFIRMED', 't-con'], reported: ['REPORTED', 't-rep'], claim: ['CLAIM', 't-cl'] };
+const tag = (k) => k ? `<span class="tag ${TAG[k][1]}">${TAG[k][0]}</span>` : '';
+
+function card(s, cls = '') {
+  return `<div class="card ${cls}">
+    ${s.art ?? ''}
+    ${s.n ? `<div class="pin">${s.n}</div>` : ''}
+    ${s.badge ? `<div class="badge">${esc(s.badge)}</div>` : ''}
+    <div class="tx">
+      <div class="where">${esc(s.where)}</div>
+      <h2>${esc(s.head)}</h2>
+      ${s.body ? `<p>${s.body}</p>` : ''}
+      <div class="src">${tag(s.tag)}${esc(s.src)}</div>
+    </div>
+  </div>`;
+}
+
+const total = D.lead.length + D.rows.flat().length + D.also.length;
+let html = `
+  <div class="top"><span>THE WORLD IN ONE DAY</span><span>${total} STORIES · ${D.regions} REGIONS · ALL HAPPENED OR FIRST REPORTED SUN 29 NOV 2026</span></div>
+  <div class="mast"><h1>Sunday 29 November 2026</h1><div class="deck">${esc(D.deck)}</div></div>
+  <div class="nums">${D.nums.map((x) => `<div class="num" style="--c:${x.c}"><b>${esc(x.v)}</b><span>${esc(x.t)}</span></div>`).join('')}</div>
+  <div class="row l" style="grid-template-columns: 1.55fr 1fr 1fr">${D.lead.map((s, i) => card(s, i === 0 ? 'lead' : '')).join('')}</div>`;
+for (const r of D.rows) html += `<div class="row" style="grid-template-columns: repeat(${r.length}, 1fr)">${r.map((s) => card(s)).join('')}</div>`;
+const first = D.lead.length + D.rows.flat().length + 1;
+html += `<div class="also"><h3>ALSO ON SUNDAY 29 NOVEMBER — ${D.also.length} MORE STORIES, EACH WITH ITS SOURCE</h3><ol>${
+  D.also.map((a, i) => `<li><span class="n">${first + i}</span><b>${esc(a.p)}:</b> ${esc(a.t)} <i>(${esc(a.s)})</i></li>`).join('')}</ol></div>
+  <div class="check"><b>DATE CHECK</b> ${D.check}</div>
+  <div class="key"><span>${tag('official')}authority's own word ${tag('confirmed')}2+ outlets ${tag('reported')}one outlet ${tag('claim')}one side, unverified</span><span>Times UTC · drawings, not photographs</span></div>`;
+document.getElementById('page').innerHTML = html;
+for (const svg of document.querySelectorAll('.card svg')) svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+</script>
+</body>
+</html>

@@ -27,7 +27,8 @@ execFileSync(chrome, [
   '--force-device-scale-factor=1',
   '--window-size=1024,1024',
   `--screenshot=${out}`,
-  pathToFileURL(join(here, 'poster.html')).href,
+  '--virtual-time-budget=2000',
+  pathToFileURL(join(here, process.argv[2] ?? 'day.html')).href,
 ], { stdio: 'inherit' });
 
 console.log(`entry.png: ${statSync(out).size} bytes`);
